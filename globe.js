@@ -13,7 +13,7 @@ const state = {
   baseRadius: 0,
   yaw: 0,
   pitch: -0.22,
-  spinVelocity: 0.0032,
+  spinVelocity: 0.008,
   dragVelocity: 0,
   zoom: 1,
   colorHue: 0,
@@ -412,7 +412,7 @@ function setZoom(value) {
 }
 
 function setSpin(value) {
-  state.spinVelocity = clamp(value, -0.015, 0.015);
+  state.spinVelocity = clamp(value, 0.001, 0.04);
   spinControl.value = String(state.spinVelocity);
 }
 
@@ -441,7 +441,7 @@ function onWheel(event) {
 state.stars = createStars();
 resize();
 setZoom(1);
-setSpin(0.0032);
+setSpin(0.008);
 setMovementSpeed(3.3);
 setColorHue(0);
 frame();
